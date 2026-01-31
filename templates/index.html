@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Imobiliária R.M</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Imobiliária R.M</h1>
+        <p>Gerador de Orçamento</p>
+    </div>
+
+    <form method="post">
+
+        <div class="grupo">
+            <label>Tipo de Imóvel</label>
+            <select name="tipo" required>
+                <option value="apartamento">Apartamento</option>
+                <option value="casa">Casa</option>
+                <option value="estudio">Estúdio</option>
+            </select>
+        </div>
+
+        <div class="grupo">
+            <label>Quartos</label>
+            <select name="quartos">
+                <option value="1">1</option>
+                <option value="2">2</option>
+            </select>
+        </div>
+
+        <div class="grupo">
+            <label>Vagas</label>
+            <input type="number" name="garagem" value="0" min="0">
+        </div>
+
+        <div class="grupo">
+            <label>Possui Crianças?</label>
+            <select name="crianca">
+                <option value="nao">Não</option>
+                <option value="sim">Sim</option>
+            </select>
+        </div>
+
+        <div class="grupo">
+            <label>Parcelas</label>
+            <input type="number" name="parcelas" value="1" min="1" max="5">
+        </div>
+
+        <button type="submit">Calcular</button>
+
+    </form>
+
+    {% if resultado %}
+    <div class="resultado">
+        <h3>Resultado</h3>
+        <p>Valor Mensal: R$ {{ mensal }}</p>
+        <p>Contrato: R$ 2.000,00</p>
+        <p>{{ parcelas }}x de R$ {{ valor_parcela }}</p>
+        <p class="ok">CSV Gerado ✔</p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
